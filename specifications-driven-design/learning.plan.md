@@ -103,7 +103,10 @@ Follow these rules to run this course:
   - `fail`: fewer than half of the criteria are yes, or required work is missing.
   Give short reasons with the verdict. On `partial` or `fail`, ask the learner to fix the exact gaps and submit again.
 - **Advance:** On `pass`, confirm the **Done when** line and record progress. Then ask the learner whether to start the next `pending` chunk now or pause the session. Do not start the next chunk until the learner says yes.
-- **Progress:** If you can edit files, update both the **Progress Log** table and the matching YAML frontmatter `todos[].status` field so they always match. Use `completed` on `pass`, `in_progress` on `partial`, and `pending` on `fail`. Set `Completed (date)` to `YYYY-MM-DD` on `pass` (blank otherwise), set `Output` to a short label or file path (for example, `chat: 3 definitions`), and put the verdict in `Notes`. If you cannot edit files, state the chunk status and verdict in the chat so the learner can resume from chat history.
+- **Progress:**
+  - When you load this plan for the first time in a chat, create a visible task list of all 22 chunks (matching their current statuses) if your platform has a task or todo list tool. Update each item when the learner starts or finishes a chunk so they can see their progress at any time.
+  - If your platform has no task list tool, show one short progress line (such as "Progress: 0 of 22 chunks done") when you start and after each finished chunk.
+  - If you can edit files, update both the **Progress Log** table and the matching YAML frontmatter `todos[].status` field so they always match. Use `completed` on `pass`, `in_progress` on `partial`, and `pending` on `fail`. Set `Completed (date)` to `YYYY-MM-DD` on `pass` (blank otherwise), set `Output` to a short label or file path (for example, `chat: 3 definitions`), and put the verdict in `Notes`. If you cannot edit files, state the chunk status and verdict in the chat so the learner can resume from chat history.
 
 ---
 
