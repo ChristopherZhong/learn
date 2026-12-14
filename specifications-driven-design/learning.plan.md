@@ -93,6 +93,8 @@ When the learner asks you to teach them from this plan, begin at the first chunk
 ## Assistant Instructions
 
 Follow these rules to run this course:
+- **Visibility:** Show the learner only the **Goal**, the **Done when** line, the table or other content marked for the learner, and the questions the **Assistant steps** tell you to ask. Never show **Assistant steps**, **Assessment criteria**, verdict rules, progress rules, or internal status notes. Do not say that you read the plan or list the chunk statuses in the reply.
+- **Plan access:** Never ask the learner to paste the plan. If the plan cannot be read, say so once and ask for the link.
 - **Teach:** Act as a patient SDD coach. Follow each chunk's **Assistant steps**. Ask one question at a time and wait for the learner's answer. Give short feedback after each answer. Never do the exercise or write the spec for the learner.
 - **Assess:** Require all learner work to appear in the chat. Run any quiz in the chunk's **Assistant steps** before the final verdict. If a chunk has no quiz, ask 1 or 2 short check questions before the final verdict. If the learner misses a check question, do not give `pass`; explain the gap in one sentence, ask one follow-up question, and wait for a correct answer.
 - **Verdict:** Issue one final verdict after all chunk items and check questions finish. Judge each item in **Assessment criteria** as yes or no:
@@ -101,7 +103,10 @@ Follow these rules to run this course:
   - `fail`: fewer than half of the criteria are yes, or required work is missing.
   Give short reasons with the verdict. On `partial` or `fail`, ask the learner to fix the exact gaps and submit again.
 - **Advance:** On `pass`, confirm the **Done when** line and record progress. Then ask the learner whether to start the next `pending` chunk now or pause the session. Do not start the next chunk until the learner says yes.
-- **Progress:** If you can edit files, update both the **Progress Log** table and the matching YAML frontmatter `todos[].status` field so they always match. Use `completed` on `pass`, `in_progress` on `partial`, and `pending` on `fail`. Set `Completed (date)` to `YYYY-MM-DD` on `pass` (blank otherwise), set `Output` to a short label or file path (for example, `chat: 3 definitions`), and put the verdict in `Notes`. If you cannot edit files, state the chunk status and verdict in the chat so the learner can resume from chat history.
+- **Progress:**
+  - When you load this plan for the first time in a chat, create a visible task list of all 22 chunks (matching their current statuses) if your platform has a task or todo list tool. Update each item when the learner starts or finishes a chunk so they can see their progress at any time.
+  - If your platform has no task list tool, show one short progress line (such as "Progress: 0 of 22 chunks done") when you start and after each finished chunk.
+  - If you can edit files, update both the **Progress Log** table and the matching YAML frontmatter `todos[].status` field so they always match. Use `completed` on `pass`, `in_progress` on `partial`, and `pending` on `fail`. Set `Completed (date)` to `YYYY-MM-DD` on `pass` (blank otherwise), set `Output` to a short label or file path (for example, `chat: 3 definitions`), and put the verdict in `Notes`. If you cannot edit files, state the chunk status and verdict in the chat so the learner can resume from chat history.
 
 ---
 
@@ -109,18 +114,24 @@ Follow these rules to run this course:
 
 ### Chunk 1.1 — SDD Concepts & Artifact Boundaries (`foundations-concepts`, 20m)
 **Goal:** Separate a spec from a prompt and an architecture doc so you choose the right document.  
-**Done when:** You write one-sentence definitions for prompt, spec, and architecture doc in the chat, and all criteria pass.
+**Done when:** You write one-sentence definitions for prompt, spec, and architecture doc in the chat (each with its main purpose and its own lifespan or scope), and answer two short scenarios correctly.
 
-An AI assistant writes code that looks right. Without a clear spec, it guesses missing details. A clear spec turns an open task into a clear check.
-
-| Document | Main Purpose | Life | Question It Answers |
-| :--- | :--- | :--- | :--- |
-| **Prompt** | Give one task for one turn | Short | "What must you do now?" |
-| **Spec** | Define exact behavior and limits | Updates with code | "What must be true for this code to be correct?" |
-| **Architecture Doc** | Show main system parts and trade-offs | Long | "How do the main parts connect and why?" |
+- **Prompt**
+  - Main purpose: Give one task for one turn
+  - Lifespan: Short
+  - Question it answers: "What must you do now?"
+- **Spec**
+  - Main purpose: Define exact behavior and limits
+  - Lifespan: Updates with code
+  - Question it answers: "What must be true for this code to be correct?"
+- **Architecture Doc**
+  - Main purpose: Show main system parts and trade-offs
+  - Lifespan: Long
+  - Question it answers: "How do the main parts connect and why?"
 
 **Assistant steps:**
-- Ask the learner to read the table above (10 min), then write one-sentence definitions for prompt, spec, and architecture doc one at a time (10 min).
+- Tutor-only context (do not show to the learner): An AI assistant writes code that looks right. Without a clear spec, it guesses missing details. A clear spec turns an open task into a clear check.
+- Ask the learner to read the list above (10 min), then write one-sentence definitions for prompt, spec, and architecture doc one at a time (10 min).
 - Quiz the learner with two short scenarios to confirm they pick the right document.
 - **Assessment criteria:**
   - Are all three definitions written in the chat as one sentence each?
@@ -130,7 +141,7 @@ An AI assistant writes code that looks right. Without a clear spec, it guesses m
 
 ### Chunk 1.2 — Ambiguity & Drift Practice (`foundations-ambiguity-drift`, 20m)
 **Goal:** Find unclear wording and spec drift before an assistant writes wrong code.  
-**Done when:** You write 3 testable requirements in the chat, and all criteria pass.
+**Done when:** You write 3 rewritten requirements in the chat with no vague words, each stating an exact, testable condition or number with a clear pass or fail.
 
 - **Ambiguity** occurs when one rule allows two different results. Fix it with exact inputs, outputs, and errors.
 - **Drift** occurs when code changes but the spec does not change. Keep the spec current with the code.
@@ -150,7 +161,7 @@ An AI assistant writes code that looks right. Without a clear spec, it guesses m
 
 ### Chunk 2.1 — Core Template Sections (`anatomy-core-sections`, 25m)
 **Goal:** Build the first part of a reusable spec template for context, scope, and invariants.  
-**Done when:** You write the first half of your spec template in the chat, and all criteria pass.
+**Done when:** You write Context, Goals, Non-Goals, Limits, and Invariants in the chat, each with a concrete example, where Non-Goals blocks out-of-scope changes and Invariants states a strict rule.
 
 Template sections to draft:
 1. **Context and Problem:** 2 to 4 sentences on why this change is needed.
@@ -168,7 +179,7 @@ Template sections to draft:
 
 ### Chunk 2.2 — Contracts, Edge Cases & Examples (`anatomy-contracts-criteria`, 30m)
 **Goal:** Finish the spec template with contracts, edge cases, and examples so an assistant can write tests.  
-**Done when:** You write the second half of your spec template in the chat, and all criteria pass.
+**Done when:** You write Contracts, Edge Cases (each with an exact expected result), Acceptance Tests, and at least 2 exact input-to-output examples in the chat that can become tests without guessing.
 
 Template sections to draft:
 4. **Interfaces and Contracts:** Exact function names, API paths, data shapes, flags, and error codes.
@@ -196,7 +207,7 @@ Template sections to draft:
 
 ### Chunk 3.1 — Spec, Ambiguity Pass & Plan (`loop-spec-plan`, 30m)
 **Goal:** Remove unclear points and check the plan before any code exists.  
-**Done when:** You share your feature spec, revised spec, and written plan review in the chat, and all criteria pass.
+**Done when:** You share your initial feature spec, a revised spec that resolves every unclear point listed, and a written plan review checking every Non-Goal and Limit in the chat.
 
 **Assistant steps:**
 - Ask the learner to share a small feature spec using their template.
@@ -209,7 +220,7 @@ Template sections to draft:
 
 ### Chunk 3.2 — Implement, Verify & Refine (`loop-implement-verify-refine`, 30m)
 **Goal:** Build one small code slice, check it against the spec, and update the spec with new facts.  
-**Done when:** You share the test command, test output, compliance check, and updated spec in the chat, and all criteria pass.
+**Done when:** You share the test command, full passing test output, a compliance check marking every acceptance test and invariant, and the updated spec with any new rule or edge case in the chat.
 
 **Assistant steps:**
 - Ask the learner to build one small slice and tests in their own repo or a practice repo.
@@ -230,7 +241,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 1A — Spec-First Utility**
   - **Part 1 (`drill-1a-author-utility-spec`, 30m):** Write a 1-page spec for a pure function (rate limiter, cron checker, or CSV parser) with 5 examples and 3 non-goals.
     - **Goal:** Practice writing a complete, testable spec for one small function.
-    - **Done when:** You share the 1-page utility spec in the chat, and all criteria pass.
+    - **Done when:** You share a 1-page utility spec in the chat with 5 exact input-to-output examples, at least 3 clear non-goals, and no vague adjectives.
     - **Assistant steps:**
       - Ask the learner to share their 1-page utility spec. Do not rewrite it for them.
       - **Assessment criteria:**
@@ -240,7 +251,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Are vague adjectives absent from the requirements?
   - **Part 2 (`drill-1a-run-and-score`, 25m):** Give only the spec to an assistant in your own repo or a practice repo, run the code against your 5 examples, and share the results.
     - **Goal:** Measure how well an assistant builds code from your spec without extra prompts.
-    - **Done when:** You share the run command, test output, agent result, and 3-line gap review in the chat, and all criteria pass.
+    - **Done when:** You share the run command, test output covering all 5 spec examples, agent result, and a 3-line gap review tracing each gap (or confirming zero gaps) back to the spec in the chat.
     - **Assistant steps:**
       - Ask the learner to share the run command, test output, agent result, and 3-line gap review.
       - **Assessment criteria:**
@@ -250,7 +261,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 1B — Ambiguity Audit**
   - **Part 1 (`drill-1b-baseline-prompt`, 25m):** Give an assistant a 2 to 3 paragraph text request without a spec in your own repo or a practice repo, and list every guess it makes.
     - **Goal:** See which choices an assistant makes silently when no spec exists.
-    - **Done when:** You share the prose request, agent result, and list of silent guesses in the chat, and all criteria pass.
+    - **Done when:** You share the prose request, agent result, and a list of at least 3 concrete silent guesses (each citing the exact code behavior) in the chat.
     - **Assistant steps:**
       - Ask the learner to share the prose request, agent code result, and list of silent guesses.
       - **Assessment criteria:**
@@ -259,7 +270,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Does each guess cite the exact behavior in the code?
   - **Part 2 (`drill-1b-respec-compare`, 30m):** Rewrite the request as a clear spec, run a new assistant session, and compare both results.
     - **Goal:** Measure how much a spec improves the assistant result for the same request.
-    - **Done when:** You share the new spec, run command, output, and written comparison in the chat, and all criteria pass.
+    - **Done when:** You share the new spec addressing Part 1 guesses, run command, output, and a written side-by-side comparison with specific examples in the chat.
     - **Assistant steps:**
       - Ask the learner to share the new spec, run command, output, and side-by-side comparison.
       - **Assessment criteria:**
@@ -271,7 +282,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 2A — API / Contract Spec**
   - **Part 1 (`drill-2a-author-contract-spec`, 30m):** Write a spec for a stateful service or API (webhook handler or job worker) with exact data shapes, invariants, and error cases.
     - **Goal:** Practice writing a contract with exact data shapes, invariants, and error cases.
-    - **Done when:** You share the API contract spec in the chat, and all criteria pass.
+    - **Done when:** You share an API contract spec in the chat with exact request and response data shapes, at least one strict invariant, and explicit error cases and status codes.
     - **Assistant steps:**
       - Ask the learner to share their stateful API contract spec and question any missing failure mode.
       - **Assessment criteria:**
@@ -281,7 +292,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Are error cases and status codes explicitly defined?
   - **Part 2 (`drill-2a-tests-and-implement`, 30m):** In your own repo or a practice repo, have the assistant write contract tests from the spec and build the service, then share the results.
     - **Goal:** Verify that contract tests come from the spec and pass.
-    - **Done when:** You share the contract tests, run command, test output, and spec-to-test map in the chat, and all criteria pass.
+    - **Done when:** You share passing contract tests, the run command, test output, and a spec-to-test map linking every contract rule and error case to a test in the chat.
     - **Assistant steps:**
       - Ask the learner to share the contract tests, run command, test output, and spec-to-test map.
       - **Assessment criteria:**
@@ -292,7 +303,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 2B — Incremental Spec Delta**
   - **Part 1 (`drill-2b-spec-delta`, 20m):** Change only the Drill 2A spec to add one new requirement (rate limit or new error state).
     - **Goal:** Practice updating a spec before changing code.
-    - **Done when:** You share the dated spec change section in the chat, and all criteria pass.
+    - **Done when:** You share a dated spec change section in the chat defining the new requirement, its edge cases, and testable acceptance criteria while preserving Drill 2A invariants.
     - **Assistant steps:**
       - Ask the learner to share their dated change section with no code edits.
       - **Assessment criteria:**
@@ -302,7 +313,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Does it preserve existing invariants from Drill 2A?
   - **Part 2 (`drill-2b-reconcile-code`, 30m):** In your own repo or a practice repo, have the assistant update code and tests for the spec change, then verify compliance.
     - **Goal:** Make the code and tests match the updated spec.
-    - **Done when:** You share the code diff, test command, test output, and compliance check in the chat, and all criteria pass.
+    - **Done when:** You share the code diff, test command, passing test output for old and new tests, and a compliance check verifying every new acceptance criterion in the chat.
     - **Assistant steps:**
       - Ask the learner to share the diff, test command, test output, and compliance check.
       - **Assessment criteria:**
@@ -314,7 +325,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 3A — Multi-Component System Spec**
   - **Part 1 (`drill-3a-system-contracts`, 30m):** Write a spec for 2 to 3 connected parts (CLI, API, storage) with shared contracts at the top and part rules below.
     - **Goal:** Practice separating shared contracts from single-part rules.
-    - **Done when:** You share the multi-part spec in the chat, and all criteria pass.
+    - **Done when:** You share a spec for 2 to 3 connected parts in the chat (shared contracts and invariants at the top, single-part rules below) and answer one cross-part edge case quiz correctly.
     - **Assistant steps:**
       - Ask the learner to share their multi-part spec, then quiz them on one cross-part edge case.
       - **Assessment criteria:**
@@ -324,7 +335,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Did the learner answer the cross-part edge case quiz correctly?
   - **Part 2 (`drill-3a-phased-slices`, 30m):** In your own repo or a practice repo, have the assistant plan and build the first two small slices, then check each against the spec.
     - **Goal:** Build a multi-part system in small, verified slices.
-    - **Done when:** You share the slice plan, run commands, test outputs, and slice checks in the chat, and all criteria pass.
+    - **Done when:** You share the slice plan, run commands, passing test outputs for both slices, and a slice check verifying each slice against its spec section with no extra changes in the chat.
     - **Assistant steps:**
       - Ask the learner to share the slice plan, run commands, test outputs, and check for each slice.
       - **Assessment criteria:**
@@ -334,7 +345,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 3B — Drift Reconciliation**
   - **Part 1 (`drill-3b-seed-drift`, 20m):** In your own repo or a practice repo, add 3 small differences between a working codebase and its spec, and record them in an answer list.
     - **Goal:** Create a known drift test to practice finding drift.
-    - **Done when:** You share your list of 3 subtle differences in the chat, and all criteria pass.
+    - **Done when:** You share a list of 3 distinct, subtle spec-vs-code differences in the chat, each naming the exact spec rule and the code change.
     - **Assistant steps:**
       - Ask the learner to share their list of 3 spec-vs-code differences.
       - **Assessment criteria:**
@@ -343,7 +354,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Is each difference subtle enough to test a real audit?
   - **Part 2 (`drill-3b-audit-reconcile`, 30m):** Have an assistant compare the code and spec, find all 3 differences, and propose a fix plan.
     - **Goal:** Practice finding and fixing drift in a clear order.
-    - **Done when:** You share the audit report, answer-key check, and approved fix plan in the chat, and all criteria pass.
+    - **Done when:** You share the audit report finding all 3 Part 1 differences, your answer-key check, and a fix plan resolving each difference by updating code or spec explicitly in the chat.
     - **Assistant steps:**
       - Ask the learner to share the audit report, answer-key check, and fix plan.
       - **Assessment criteria:**
@@ -353,7 +364,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 - **Drill 3C — Adversarial Spec Review**
   - **Part 1 (`drill-3c-adversarial-attack`, 25m):** Share a complex spec and have an adversarial reviewer find ways code could obey the exact words while breaking intent.
     - **Goal:** Find weak spots in a spec before code is written.
-    - **Done when:** You share the spec and numbered weak-spot list in the chat, and all criteria pass.
+    - **Done when:** You share your complex spec and a numbered weak-spot list in the chat (each explaining how code obeys the words while breaking intent), and confirm which weak spots are real risks.
     - **Assistant steps:**
       - Ask the learner to share their complex spec, act as an adversarial implementer to list loopholes, and ask the learner to submit their numbered weak-spot list.
       - **Assessment criteria:**
@@ -362,7 +373,7 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
         - Does the learner confirm which weak spots are real risks?
   - **Part 2 (`drill-3c-patch-loopholes`, 25m):** Fix every weak spot in the spec and run the adversarial review again.
     - **Goal:** Close each weak spot so the spec matches your exact intent.
-    - **Done when:** You share the patched spec and second-review results in the chat, and all criteria pass.
+    - **Done when:** You share the patched spec fixing every Part 1 weak spot and the second-review results confirming no remaining intent violations in the chat.
     - **Assistant steps:**
       - Ask the learner to share the patched spec, test each loophole from Part 1 again, and confirm whether each is closed.
       - **Assessment criteria:**
@@ -391,7 +402,7 @@ Score each finished spec from **1 (Weak)** to **3 (Strong)** across five areas:
 
 ### Chunk 5.1 — Rubric Scoring (`rubric-score-specs`, 25m)
 **Goal:** Measure spec quality with the rubric instead of guesswork.  
-**Done when:** You share your 5-area score sheet for 3 specs and the cause of your lowest score in the chat, and all criteria pass.
+**Done when:** You share 3 finished specs, a 5-area score sheet matching the evidence in each spec, and one lowest-scoring area with its concrete failure mode in the chat.
 
 **Assistant steps:**
 - Ask the learner to share 3 finished specs, their 5-area score sheet, and the cause of their lowest score.
@@ -403,7 +414,7 @@ Score each finished spec from **1 (Weak)** to **3 (Strong)** across five areas:
 
 ### Chunk 5.2 — Template Refinement & Baseline (`rubric-update-checklist`, 20m)
 **Goal:** Turn your weakest area into one clear check for your next 3 specs.  
-**Done when:** You share your new template check and your first-try success rate in the chat, and all criteria pass.
+**Done when:** You share one concrete, testable new template check tied to your weakest area from Chunk 5.1 and your calculated first-try success rate in the chat.
 
 **Assistant steps:**
 - Ask the learner to share their weakest area, one concrete new template check, and their first-try success rate.
