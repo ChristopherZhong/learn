@@ -86,9 +86,7 @@ todos:
 
 ## Start Here
 
-Open a new chat with any AI assistant, point it at this plan, and give this one instruction:
-
-> "Use the plan at `<path or link>` to teach me. Start at the first chunk that is not done."
+When the learner asks you to teach them from this plan, begin at the first chunk that is not done.
 
 **Learner role:** You do the practice and write your work in the chat (specs, answers, code outputs, test results). You never copy prompts or the plan. The assistant checks your work. Work done outside the chat does not count.
 
