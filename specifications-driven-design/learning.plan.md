@@ -387,13 +387,26 @@ Each drill has two chunks (30 minutes or less). Where a drill needs a codebase, 
 
 Score each finished spec from **1 (Weak)** to **3 (Strong)** across five areas:
 
-| Area | 1 — Weak | 2 — Adequate | 3 — Strong |
-| :--- | :--- | :--- | :--- |
-| **Clarity & Scope** | Unclear goals; no non-goals; extra changes | Clear goals; some limits stated | Clear goals and non-goals; no extra changes |
-| **Contracts & Invariants** | Data shapes not stated; no invariants | Main contracts stated; some rules implied | Exact data shapes and explicit invariants |
-| **Edge Cases** | Normal case only | Main error cases listed | Boundary, timing, and error cases stated |
-| **Verifiability** | Vague checks like "works well" | Testable checks with few examples | Clear pass-or-fail checks with exact examples |
-| **Agent Autonomy** | Needed 3 or more fix turns | Needed 1 or 2 small fixes | Built correctly on the first try or in planned slices |
+- **Clarity & Scope**
+  - 1 — Weak: Unclear goals; no non-goals; extra changes
+  - 2 — Adequate: Clear goals; some limits stated
+  - 3 — Strong: Clear goals and non-goals; no extra changes
+- **Contracts & Invariants**
+  - 1 — Weak: Data shapes not stated; no invariants
+  - 2 — Adequate: Main contracts stated; some rules implied
+  - 3 — Strong: Exact data shapes and explicit invariants
+- **Edge Cases**
+  - 1 — Weak: Normal case only
+  - 2 — Adequate: Main error cases listed
+  - 3 — Strong: Boundary, timing, and error cases stated
+- **Verifiability**
+  - 1 — Weak: Vague checks like "works well"
+  - 2 — Adequate: Testable checks with few examples
+  - 3 — Strong: Clear pass-or-fail checks with exact examples
+- **Agent Autonomy**
+  - 1 — Weak: Needed 3 or more fix turns
+  - 2 — Adequate: Needed 1 or 2 small fixes
+  - 3 — Strong: Built correctly on the first try or in planned slices
 
 **Common failure modes:**
 - **Underspecification:** The assistant invents features or picks wrong errors. Fix: add examples, contracts, and Non-Goals.
