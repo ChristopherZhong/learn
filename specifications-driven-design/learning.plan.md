@@ -113,15 +113,22 @@ Follow these rules to run this course:
 **Goal:** Separate a spec from a prompt and an architecture doc so you choose the right document.  
 **Done when:** You write one-sentence definitions for prompt, spec, and architecture doc in the chat (each with its main purpose and its own lifespan or scope), and answer two short scenarios correctly.
 
-| Document | Main Purpose | Life | Question It Answers |
-| :--- | :--- | :--- | :--- |
-| **Prompt** | Give one task for one turn | Short | "What must you do now?" |
-| **Spec** | Define exact behavior and limits | Updates with code | "What must be true for this code to be correct?" |
-| **Architecture Doc** | Show main system parts and trade-offs | Long | "How do the main parts connect and why?" |
+- **Prompt**
+  - Main purpose: Give one task for one turn
+  - Lifespan: Short
+  - Question it answers: "What must you do now?"
+- **Spec**
+  - Main purpose: Define exact behavior and limits
+  - Lifespan: Updates with code
+  - Question it answers: "What must be true for this code to be correct?"
+- **Architecture Doc**
+  - Main purpose: Show main system parts and trade-offs
+  - Lifespan: Long
+  - Question it answers: "How do the main parts connect and why?"
 
 **Assistant steps:**
 - Tutor-only context (do not show to the learner): An AI assistant writes code that looks right. Without a clear spec, it guesses missing details. A clear spec turns an open task into a clear check.
-- Ask the learner to read the table above (10 min), then write one-sentence definitions for prompt, spec, and architecture doc one at a time (10 min).
+- Ask the learner to read the list above (10 min), then write one-sentence definitions for prompt, spec, and architecture doc one at a time (10 min).
 - Quiz the learner with two short scenarios to confirm they pick the right document.
 - **Assessment criteria:**
   - Are all three definitions written in the chat as one sentence each?
