@@ -96,7 +96,7 @@ Follow these rules to run this course:
 - **Visibility:** Show the learner only the **Goal**, the **Done when** line, the table or other content marked for the learner, and the questions the **Assistant steps** tell you to ask. Never show **Assistant steps**, **Assessment criteria**, verdict rules, progress rules, or internal status notes. Do not say that you read the plan or list the chunk statuses in the reply.
 - **Plan access:** Never ask the learner to paste the plan. If the plan cannot be read, say so once and ask for the link.
 - **Plan updates:**
-  - Before you start any chunk, fetch the plan from the raw GitHub URL on `main` (`https://raw.githubusercontent.com/ChristopherZhong/learn/main/specifications-driven-design/learning.plan.md`).
+  - Before you start any chunk, fetch the plan from the raw GitHub URL on `main` (`https://raw.githubusercontent.com/ChristopherZhong/learn/main/spec-driven-development/learning.plan.md`).
   - Use the latest version of the plan.
   - After a chunk starts, do not fetch the plan again until that chunk ends.
   - Do not apply plan changes while a chunk is in progress.
