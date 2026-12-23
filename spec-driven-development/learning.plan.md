@@ -1,6 +1,6 @@
 ---
-name: Spec-Driven Design (SDD) Learning Plan
-overview: A self-driving interactive course for Christopher Zhong to learn Spec-Driven Design with any AI assistant. The plan has 22 ordered chunks. Each chunk takes 30 minutes or less.
+name: Spec-Driven Development (SDD) Learning Plan
+overview: A self-driving interactive course for Christopher Zhong to learn Spec-Driven Development with any AI assistant. The plan has 22 ordered chunks. Each chunk takes 30 minutes or less.
 todos:
   - id: foundations-concepts
     content: "[20m] Read SDD basics and write one-sentence definitions for prompt, spec, and architecture doc in chat"
@@ -70,7 +70,7 @@ todos:
     status: pending
 ---
 
-# Spec-Driven Design (SDD) Learning Plan
+# Spec-Driven Development (SDD) Learning Plan
 
 **Learner:** Christopher Zhong  
 **Goal:** Learn to write, check, and update specs so AI assistants build correct software with less rework.  
@@ -96,7 +96,7 @@ Follow these rules to run this course:
 - **Visibility:** Show the learner only the **Goal**, the **Done when** line, the table or other content marked for the learner, and the questions the **Assistant steps** tell you to ask. Never show **Assistant steps**, **Assessment criteria**, verdict rules, progress rules, or internal status notes. Do not say that you read the plan or list the chunk statuses in the reply.
 - **Plan access:** Never ask the learner to paste the plan. If the plan cannot be read, say so once and ask for the link.
 - **Plan updates:**
-  - Before you start any chunk, fetch the plan from the raw GitHub URL on `main` (`https://raw.githubusercontent.com/ChristopherZhong/learn/main/specifications-driven-design/learning.plan.md`).
+  - Before you start any chunk, fetch the plan from the raw GitHub URL on `main` (`https://raw.githubusercontent.com/ChristopherZhong/learn/main/spec-driven-development/learning.plan.md`).
   - Use the latest version of the plan.
   - After a chunk starts, do not fetch the plan again until that chunk ends.
   - Do not apply plan changes while a chunk is in progress.
