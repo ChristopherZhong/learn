@@ -1,6 +1,6 @@
 ---
-name: Spec-Driven Design (SDD) Learning Plan
-overview: A self-driving interactive course for Christopher Zhong to learn Spec-Driven Design with any AI assistant. The plan has 22 ordered chunks. Each chunk takes 30 minutes or less.
+name: Spec-Driven Development (SDD) Learning Plan
+overview: A self-driving interactive course for Christopher Zhong to learn Spec-Driven Development with any AI assistant. The plan has 22 ordered chunks. Each chunk takes 30 minutes or less.
 todos:
   - id: foundations-concepts
     content: "[20m] Read SDD basics and write one-sentence definitions for prompt, spec, and architecture doc in chat"
@@ -70,7 +70,7 @@ todos:
     status: pending
 ---
 
-# Spec-Driven Design (SDD) Learning Plan
+# Spec-Driven Development (SDD) Learning Plan
 
 **Learner:** Christopher Zhong  
 **Goal:** Learn to write, check, and update specs so AI assistants build correct software with less rework.  
