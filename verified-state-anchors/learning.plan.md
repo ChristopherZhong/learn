@@ -103,7 +103,7 @@ todos:
 - In one controlled study (Qwen3 models, synthetic multi-hop + GSM8K-style tasks, Dec 2026): pure silent/latent reasoning scored ~0% on exact-arithmetic and word-problem families at every scale (1.7B–8B). Adding model-generated anchor tokens broke that wall: an 8B anchor model reached 67.8% dev at ~25 tokens vs 43.8% silent; richer anchors reached 88.4% dev / 77.8% GSM-heldout at ~63 tokens, near explicit chain-of-thought accuracy at ~60% of its tokens.
 - Routing by family (anchor for some task types, explicit for others) beat either alone: 93.0% dev. A frozen, never-tuned test set confirmed the direction: best frozen policy 80.8% vs 79.0% explicit-only.
 - Honest negatives from the same study: doubling training steps was a wash; fresh-data retraining was worse; "why" explanations decoded from latents were fluent but causally inert — the model recomputed from the prompt. Explanation ≠ readout.
-- Caveats: synthetic template tasks, single seed, small models. Direction and mechanism are the lesson, not the exact numbers.
+- Caveats: synthetic template tasks, single seed, small models. Direction and mechanism are the lesson, not the exact numbers. **Transfer warning:** this study tests latent anchors inside reasoning (arithmetic), not verified-state anchors checked against the external world — the claim that a deterministic checker helps agent actions is a hypothesis the rest of this plan tests, not a result this study proves. Do not cite these numbers as evidence for the checker.
 
 **Assistant steps:**
 - Ask for 2 supported claims and 2 unsupported claims, one at a time.
@@ -134,14 +134,15 @@ todos:
 **Goal:** Specify the checker — the actual mechanism. The anchor text alone does nothing.
 **Done when:** You define verdicts and the action each verdict forces.
 
-- Verdicts: `PASS` (schema/ID/freshness valid, re-read matches), `STALE` (observed_at outside its freshness window), `MISMATCH` (independent re-read disagrees), `UNKNOWN_ENTITY` (ID not in registry).
+- Verdicts: `PASS` (schema/ID/freshness valid, pre-action re-read matches), `STALE` (observed_at outside its freshness window), `MISMATCH` (independent re-read disagrees), `UNKNOWN_ENTITY` (ID not in registry), `INVALID` (malformed anchor, or a `source` that names no verifiable read), `MISSING` (no anchor where one is required). `INVALID`/`MISSING` block exactly like `MISMATCH` — a default-to-PASS on bad input is the bug Chunk 5.1 exists to catch.
+- Pre- vs post-action: the checker can only re-read *current* state. `expected_post_state` is uncheckable before acting — it is a prediction to verify *after* the action (post-check), not a precondition. Keep the two checks separate; a pre-action `PASS` never guarantees the action landed.
 - Rules: no anchor = no action. `MISMATCH`/`UNKNOWN_ENTITY` never proceed silently. The checker is ordinary code with tests — if an LLM judges the anchor, you've built theater with extra steps.
 
 **Assistant steps:**
 - Ask for the verdict table: verdict → forced action, one row at a time.
 - Quiz: "The anchor is perfectly formatted but the re-read disagrees. The agent insists it's right. What happens, and who decides?"
 - **Assessment criteria:**
-  - All 4 verdicts defined with forced actions?
+  - All 6 verdicts defined with forced actions, incl. INVALID/MISSING blocking?
   - Checker explicitly deterministic, with a reason?
   - Quiz: checker wins, agent does not self-override?
 
@@ -199,7 +200,7 @@ todos:
 **Done when:** You write routing rules with thresholds and what escalates where.
 
 - Not every task needs the expensive path: in the anchor study, family routing beat both always-anchor and always-explicit. For agents: cheap path for low-stakes/high-confidence, checker re-read for mutating actions, escalation (stronger model/human, anchor attached) on mismatch or low confidence.
-- Confidence must be calibrated, not vibes: measure whether the agent's stated confidence predicts correctness on dev data before routing on it. (In the study, mean top-1 logprob was a strong correctness signal, AUC ~0.86–0.92 — after a bug that made it look inverted was caught. Sanity-check your signal's direction.)
+- Confidence must be calibrated, not vibes: measure whether the agent's stated confidence predicts correctness on dev data before routing on it. (Analogy only: in the latent-anchor study, mean top-1 logprob was a strong correctness signal, AUC ~0.86–0.92 — after a bug that made it look inverted was caught. Model-internal logprobs are not agent-stated confidence; do not import that AUC as your calibration evidence. Sanity-check your signal's direction.)
 
 **Assistant steps:**
 - Ask for 3 routing rules: condition → path, with thresholds.
