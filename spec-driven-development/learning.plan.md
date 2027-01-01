@@ -86,9 +86,7 @@ todos:
 
 ## Start Here
 
-When the learner asks you to teach them from this plan, begin at the first chunk that is not done (see the Start rule in the shared protocol).
-
-**Shared teaching protocol:** `AGENTS.md` at the repository root applies to this plan — learner role, visibility, plan-access/freshness, teach/assess/verdict/advance rules, and progress tracking all live there, so they are not repeated here. This plan contains only the Spec-Driven Development course content: chunk goals, learner material, Assistant steps, and Assessment criteria.
+When the learner asks you to teach them from this plan, begin at the first chunk that is not done.
 
 ---
 
@@ -423,7 +421,7 @@ Score each finished spec from **1 (Weak)** to **3 (Strong)** across five areas:
 
 ## Progress Log
 
-Statuses, dates, outputs, and notes in this table are maintained per the Progress rules in `AGENTS.md` (repository root), kept in sync with the frontmatter `todos[].status` values.
+Each row's status mirrors the frontmatter `todos[].status` value for the same chunk id.
 
 | Chunk | Status | Completed (date) | Output | Notes |
 | :--- | :--- | :--- | :--- | :--- |

@@ -23,14 +23,13 @@ topics from the plans themselves — do not rely on a central registry:
    - GitHub URL: list the root contents (GitHub API) or the repo tree, then
      fetch each candidate plan from its raw URL
      (`https://raw.githubusercontent.com/<owner>/<repo>/<branch>/...`).
-     If listing is unavailable, fall back to the topic links in the root
-     `README.md` Contents table.
+     If the listing is unavailable, tell the learner discovery needs a
+     folder listing and ask for a local path or a topic folder name instead.
 2. **Read each plan's frontmatter** (`name`, `overview`, `todos`). That one
    read gives you each topic's title, description, length (the number of
    `todos`; sum the `[Nm]` durations in their `content` if present), and its
    chunk statuses. Only plans with a parseable `name` and `todos` list count
-   as topics. The root `README.md` Contents table is a human-friendly index
-   only and is **not authoritative** — discovered plans win if they differ.
+   as topics.
 3. **Classify each topic** by its `todos[].status` values (the Progress Log
    mirrors these):
    - **Not started (eligible):** every chunk is `pending`.
@@ -43,8 +42,9 @@ topics from the plans themselves — do not rely on a central registry:
    learn, and wait for their answer — do not start teaching yet.
 5. If no topic is eligible, say so plainly instead of listing any choices: all
    topics are either in progress or completed. (An in-progress topic can still
-   be resumed with its topic-specific prompt in the root `README.md` or the
-   topic folder's `README.md`.)
+   be resumed by naming its plan directly; the Start rule under
+   [Shared Teaching Protocol](#shared-teaching-protocol) picks up at its
+   `in_progress` chunk.)
 6. Once the learner picks a topic, load its complete `learning.plan.md` and
    teach it using the Shared Teaching Protocol below plus that plan's own
    chunk steps and criteria. Do not start any other topic.
@@ -135,16 +135,9 @@ automatically:
   **Assessment criteria**; and a **Progress Log** table with columns
   `Chunk | Status | Completed (date) | Output | Notes` and one row per chunk
   `id`.
-- **Do not copy** the shared teaching protocol, topic-selection rules, or
-  verdict/progress rules into a plan. Instead, add a one-line pointer to
-  this file (e.g. "Shared teaching protocol: `AGENTS.md` at the repository
-  root applies to this plan.") so an assistant arriving via the plan alone
-  still finds these rules.
-- **Folder `README.md`:** a one-line description and a starter prompt that
-  references both the plan and this `AGENTS.md` (so direct, topic-specific
-  starts load the shared protocol too).
+- **Shared rules are not repeated in plans:** discovery, teaching,
+  assessment, verdict, and progress rules live only in this file; plans
+  contain only the topic-specific content above.
 - **Keeping statuses current** (frontmatter and Progress Log in sync, per the
   Progress rules above) is what lets discovery classify the topic as not
-  started, active, or completed — there is no other registry to update. The
-  root `README.md` Contents table may optionally be updated for human
-  readers, but it is not required for the topic to be offered.
+  started, active, or completed — there is no other registry to update.

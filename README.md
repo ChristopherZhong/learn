@@ -119,8 +119,11 @@ apply automatically. In short:
 2. Add `learning.plan.md` — frontmatter (`name`, `overview`, `todos`) plus
    topic-specific content only: ordered chunks with goals, "done when" lines,
    learner material, Assistant steps, and Assessment criteria, and a Progress
-   Log table. Do **not** copy the shared teaching protocol into the plan;
-   add a one-line pointer to `AGENTS.md` instead.
+   Log table. Do **not** copy the shared teaching protocol into the plan, and
+   do not add pointers back to `AGENTS.md` — the entry prompts (this file,
+   Option 1/2, and the topic folder's `README.md`) already load `AGENTS.md`
+   before the plan, keeping references one-way:
+   entry prompt → `AGENTS.md` → plan.
 3. Add a `README.md` in the folder with a one-line description and a starter
    prompt that references both the plan and `AGENTS.md`.
 4. Optionally add a row for the topic to the [Contents](#contents) table
