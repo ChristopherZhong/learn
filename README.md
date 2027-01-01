@@ -26,18 +26,20 @@ pointing the assistant at a local clone instead:
 ```text
 Use this repository to teach me: https://github.com/ChristopherZhong/learn
 
-Read the README.md and AGENTS.md at the repository root, and follow the
-topic-selection rules in AGENTS.md: check the chunk statuses in each topic's
-learning.plan.md, offer me only the topics I have not started yet (not topics
-that are in progress or completed), and ask me which one I want to learn.
-Once I pick one, load that topic's full plan and start its first not-done
-chunk, following the plan's own instructions.
+Read the README.md and AGENTS.md at the repository root, and follow
+AGENTS.md: discover the topics by finding each top-level folder's
+learning.plan.md, check the chunk statuses in its frontmatter, offer me only
+the topics I have not started yet (not topics that are in progress or
+completed), and ask me which one I want to learn. Once I pick one, load that
+topic's full plan and start its first not-done chunk, following AGENTS.md's
+shared teaching protocol and the plan's own chunk instructions.
 ```
 
-> **Assistants:** the classification and selection rules are in
-> [`AGENTS.md`](AGENTS.md). In brief: a topic is offered only if every chunk
-> is `pending`; topics in progress or completed are not listed. To resume a
-> topic you have already started, use Option 2 instead.
+> **Assistants:** topic discovery, classification, and the shared teaching
+> protocol for every plan are in [`AGENTS.md`](AGENTS.md). In brief: a topic
+> is any top-level `*/learning.plan.md`; it is offered only if every chunk is
+> `pending`. To resume a topic you have already started, use Option 2
+> instead.
 
 ### Option 2: Specify a Topic Directly
 
@@ -48,7 +50,7 @@ you can pause and resume in a new chat at any time.
 #### Spec-Driven Development
 
 ```text
-Use the plan at https://github.com/ChristopherZhong/learn/blob/main/spec-driven-development/learning.plan.md to teach me. Start at the first chunk that is not done.
+Use the plan at https://github.com/ChristopherZhong/learn/blob/main/spec-driven-development/learning.plan.md and the shared teaching protocol at https://github.com/ChristopherZhong/learn/blob/main/AGENTS.md to teach me. Start at the first chunk that is not done.
 ```
 
 See [`spec-driven-development/README.md`](spec-driven-development/README.md)
@@ -99,7 +101,7 @@ It is built around one loop:
 ```text
 learn/
 ├── README.md                      # This file
-├── AGENTS.md                      # Agent instructions: topic selection rules
+├── AGENTS.md                      # Agents: discovery + shared teaching protocol
 ├── LICENSE                        # Apache License 2.0
 └── spec-driven-development/
     ├── README.md                  # Starter prompt for the SDD course
@@ -108,18 +110,26 @@ learn/
 
 ## Adding a New Topic
 
-1. Create a folder named after the topic (e.g. `my-topic/`).
-2. Add `learning.plan.md` — the plan the assistant will teach from, with
-   ordered chunks, goals, "done when" lines, and assessment criteria.
-3. Add a `README.md` with a one-line description and a starter prompt that
-   links to the plan.
-4. Add a row for the topic to the [Contents](#contents) table above, linking
-   to the topic folder. The repository-level starter prompt (Option 1) finds
-   plans this way — `<topic-folder>/learning.plan.md` — and uses the plan's
-   chunk statuses to decide whether the topic is offered as a choice, so keep
-   those statuses current as learners progress. The selection rules themselves
-   live in [`AGENTS.md`](AGENTS.md) and apply to every topic automatically;
-   only topic-specific teaching instructions belong in the plan.
+Follow the [Plan Authoring Contract](AGENTS.md#plan-authoring-contract) in
+`AGENTS.md` — it defines the frontmatter, chunk structure, and Progress Log
+every plan must have so the shared teaching protocol and topic discovery
+apply automatically. In short:
+
+1. Create a top-level folder named after the topic (e.g. `my-topic/`).
+2. Add `learning.plan.md` — frontmatter (`name`, `overview`, `todos`) plus
+   topic-specific content only: ordered chunks with goals, "done when" lines,
+   learner material, Assistant steps, and Assessment criteria, and a Progress
+   Log table. Do **not** copy the shared teaching protocol into the plan;
+   add a one-line pointer to `AGENTS.md` instead.
+3. Add a `README.md` in the folder with a one-line description and a starter
+   prompt that references both the plan and `AGENTS.md`.
+4. Optionally add a row for the topic to the [Contents](#contents) table
+   above for human readers. This is **not** required for the topic to be
+   offered: the repository-level starter prompt (Option 1) discovers topics
+   by finding top-level `*/learning.plan.md` files and reading their
+   frontmatter statuses, so keep those statuses current as learners progress
+   and the topic appears automatically — no edits to `AGENTS.md` or this
+   file needed.
 
 ## License
 
