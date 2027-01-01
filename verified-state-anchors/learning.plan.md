@@ -15,7 +15,7 @@ todos:
     content: "[30m] Design an anchor schema for one agent action in chat"
     status: pending
   - id: deterministic-checker
-    content: "[30m] Specify checker verdicts PASS/STALE/MISMATCH/UNKNOWN_ENTITY in chat"
+    content: "[30m] Specify checker verdicts PASS/STALE/MISMATCH/UNKNOWN_ENTITY/INVALID/MISSING in chat"
     status: pending
   - id: registry-and-freshness
     content: "[25m] Design a canonical entity registry and freshness windows in chat"
@@ -49,6 +49,8 @@ todos:
 # Verified-State Anchors for AI Agents Learning Plan
 
 **Goal:** Make an AI agent's actions checkable — before it acts or asserts live state, it emits a small structured anchor that a deterministic checker validates — and prove the improvement with a frozen replay eval rather than vibes.
+**Prerequisite:** Basic comfort reading/writing a short script helps for Chunk 5.1; all other chunks are design/discussion.
+
 **Pacing:** 14 ordered chunks. Each chunk takes 30 minutes or less. Bring one real agent you use (coding assistant, home-automation agent, research agent) as your running example.
 
 ### Key Terms
@@ -100,9 +102,10 @@ todos:
 **Goal:** Read real results without over-claiming them.
 **Done when:** You state 2 things the evidence supports and 2 it does not.
 
-- In one controlled study (Qwen3 models, synthetic multi-hop + GSM8K-style tasks, Dec 2026): pure silent/latent reasoning scored ~0% on exact-arithmetic and word-problem families at every scale (1.7B–8B). Adding model-generated anchor tokens broke that wall: an 8B anchor model reached 67.8% dev at ~25 tokens vs 43.8% silent; richer anchors reached 88.4% dev / 77.8% GSM-heldout at ~63 tokens, near explicit chain-of-thought accuracy at ~60% of its tokens.
-- Routing by family (anchor for some task types, explicit for others) beat either alone: 93.0% dev. A frozen, never-tuned test set confirmed the direction: best frozen policy 80.8% vs 79.0% explicit-only.
-- Honest negatives from the same study: doubling training steps was a wash; fresh-data retraining was worse; "why" explanations decoded from latents were fluent but causally inert — the model recomputed from the prompt. Explanation ≠ readout.
+- In one controlled study (Qwen3 models, synthetic multi-hop + GSM8K-style tasks, Dec 2026), every figure below is labeled [calib] (calibration/dev sets, used for design choices) or [frozen] (locked, never tuned on) — model that discipline in your own evals. Pure silent/latent reasoning scored ~0% on exact-arithmetic and word-problem families at every scale (1.7B–8B) [calib]. Adding model-generated anchor tokens broke that wall: an 8B anchor model reached 67.8% dev @25.2 tokens vs 43.8% silent [calib]; richer anchors reached 88.4% dev @62.6 / 90.4% fresh @62.0 / 77.8% GSM-heldout @33.2 tokens [calib only — frozen not yet scored for rich anchors], near explicit chain-of-thought accuracy (89.8/90.2/73.6% @106.4/103.2/94.2 tokens [calib]) at ~60% of its tokens.
+- Routing by family (anchor for some task types, explicit for others) beat either alone: 93.0% dev @86.3 tokens / 90.8% fresh @87.1 [calib]. The frozen, never-tuned test confirmed the direction for the original anchor: standalone 52.6% @25.7 tokens synthetic / 57.8% @19.1 GSM [frozen]; best frozen routing policy 80.8% @97.9 tokens vs 79.0% explicit-only @118.9 [frozen synthetic]; GSM anchor-first escalation 68.8% @70.9 vs 68.4% explicit @91.2 [frozen GSM], with the escalation threshold (-0.0516) pinned from calibration, never tuned on frozen.
+- Richer anchors are not universally free: they lifted arithmetic/word/state families but regressed branching/search from 78% to 60% dev [calib] (16% anchors-exact; 40 of 58 dev errors) — a branch format collision hurt one family while helping others. Check per-family results, not just the headline.
+- Honest negatives from the same study, named so you can recognize the patterns: doubling training steps was a wash (fresh 63.8%→62.2% [calib]); skewed fresh-data retraining was worse and hurt entity/branching families; a recurrent-depth model's exit gate was null (32.4% vs 43.8% silent [calib]); latent-depth sweeps were flat with the arithmetic wall stuck at 0–1%; self-consistency voting was ≤ greedy at 3–5x the tokens; joint encoder+decoder training was negative at smoke scale; a 3-tier cascade was dominated by the simpler 2-tier routing at every setting; and "why" explanations decoded from latents were fluent but causally inert — the model recomputed from the prompt. Explanation ≠ readout.
 - Caveats: synthetic template tasks, single seed, small models. Direction and mechanism are the lesson, not the exact numbers. **Transfer warning:** this study tests latent anchors inside reasoning (arithmetic), not verified-state anchors checked against the external world — the claim that a deterministic checker helps agent actions is a hypothesis the rest of this plan tests, not a result this study proves. Do not cite these numbers as evidence for the checker.
 
 **Assistant steps:**
@@ -185,6 +188,7 @@ todos:
 
 - Corpus: ~100 dev + ~100 frozen cases seeded from real failure modes (wrong entity, stale state, false success), sanitized of private data. Frozen set is hashed and held out; tune only on dev, score frozen once per decision.
 - Replay against mocks/snapshots so runs are repeatable and side-effect-free.
+- Noise floor: with n≈100 frozen cases, small deltas are inconclusive — a few points can be sampling noise. Use paired tests (e.g. McNemar on the same cases) and treat sub-noise-floor differences as "no decision yet," not wins.
 - Metrics: task success, wrong-entity rate, stale-state rate, unverified-claim rate, false-success rate, escalation precision/recall, median latency/token cost. Accuracy alone hides exactly the failures anchors target.
 
 **Assistant steps:**
@@ -200,7 +204,7 @@ todos:
 **Done when:** You write routing rules with thresholds and what escalates where.
 
 - Not every task needs the expensive path: in the anchor study, family routing beat both always-anchor and always-explicit. For agents: cheap path for low-stakes/high-confidence, checker re-read for mutating actions, escalation (stronger model/human, anchor attached) on mismatch or low confidence.
-- Confidence must be calibrated, not vibes: measure whether the agent's stated confidence predicts correctness on dev data before routing on it. (Analogy only: in the latent-anchor study, mean top-1 logprob was a strong correctness signal, AUC ~0.86–0.92 — after a bug that made it look inverted was caught. Model-internal logprobs are not agent-stated confidence; do not import that AUC as your calibration evidence. Sanity-check your signal's direction.)
+- Confidence must be calibrated, not vibes: measure whether the agent's stated confidence predicts correctness on dev data before routing on it. (Analogy only: in the latent-anchor study, mean top-1 logprob was a strong correctness signal, AUC ~0.86–0.92 — after an MLX `mx.topk` ascending-order bug that made it look inverted (AUC 0.05–0.21) was caught and corrected to 0.86–0.92 — hand-check your signal's direction on raw rows before believing a surprising result. Model-internal logprobs are not agent-stated confidence; do not import that AUC as your calibration evidence. Sanity-check your signal's direction.)
 
 **Assistant steps:**
 - Ask for 3 routing rules: condition → path, with thresholds.
@@ -249,14 +253,14 @@ todos:
 **Done when:** Checker code and test output are shared in chat, including one PASS and one MISMATCH.
 
 - Minimal viable checker: parse anchor, validate schema, look up entity in a stub registry, check freshness, compare claimed vs stubbed re-read, emit verdict. ~50 lines is enough.
-- Tests must include: valid PASS, stale timestamp, unknown entity, mismatched state, missing anchor.
+- Tests must include: valid PASS, stale timestamp, unknown entity, mismatched state, invalid anchor, missing anchor.
 
 **Assistant steps:**
 - Ask the learner to share code, then test output, one at a time. Do not write the code for them.
 - Ask what surprised them; quiz on the missing-anchor case.
 - **Assessment criteria:**
   - Code shared in chat and runs?
-  - All 5 test cases present with correct verdicts?
+  - All 6 test cases present with correct verdicts?
   - No-anchor case blocks rather than defaults to PASS?
 
 ### Chunk 5.2 — Attack Your Own Anchors (`drill-adversarial-anchors`, 30m)
@@ -278,6 +282,7 @@ todos:
 **Goal:** End with pre-registered bars you could actually run.
 **Done when:** Ship bars, kill bars, and your weakest area are written in chat.
 
+- Keep bars above the n≈100 noise floor (Chunk 3.2): a +5pp frozen bar is near the edge of what ~100 cases can resolve, so pair it with paired tests (e.g. McNemar) rather than raw deltas.
 - Example bars: ship if frozen success +5pp over A0, wrong-entity and false-success rates halved, median latency ≤+30%. Kill if A1≈A2≈A0 or false-blocks >10%.
 - Self-assessment: which chunk's design is weakest in your system, and what is the cheapest test that would expose it?
 
