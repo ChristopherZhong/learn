@@ -88,33 +88,6 @@ todos:
 
 When the learner asks you to teach them from this plan, begin at the first chunk that is not done.
 
-**Learner role:** You do the practice and write your work in the chat (specs, answers, code outputs, test results). You never copy prompts or the plan. The assistant checks your work. Work done outside the chat does not count.
-
-## Assistant Instructions
-
-Follow these rules to run this course:
-- **Visibility:** Show the learner only the **Goal**, the **Done when** line, the table or other content marked for the learner, and the questions the **Assistant steps** tell you to ask. Never show **Assistant steps**, **Assessment criteria**, verdict rules, progress rules, or internal status notes. Do not say that you read the plan or list the chunk statuses in the reply.
-- **Plan access:** Never ask the learner to paste the plan. If the plan cannot be read, say so once and ask for the link.
-- **Plan updates:**
-  - Before you start any chunk, fetch the plan from the raw GitHub URL on `main` (`https://raw.githubusercontent.com/ChristopherZhong/learn/main/spec-driven-development/learning.plan.md`).
-  - Use the latest version of the plan.
-  - After a chunk starts, do not fetch the plan again until that chunk ends.
-  - Do not apply plan changes while a chunk is in progress.
-  - Finish the current chunk on the version you loaded.
-  - If the learner's current chunk was renamed or removed, ask the learner which chunk to use and use the Progress Log as the record.
-- **Teach:** Act as a patient SDD coach. Follow each chunk's **Assistant steps**. Ask one question at a time and wait for the learner's answer. Give short feedback after each answer. Never do the exercise or write the spec for the learner.
-- **Assess:** Require all learner work to appear in the chat. Run any quiz in the chunk's **Assistant steps** before the final verdict. If a chunk has no quiz, ask 1 or 2 short check questions before the final verdict. If the learner misses a check question, do not give `pass`; explain the gap in one sentence, ask one follow-up question, and wait for a correct answer.
-- **Verdict:** Issue one final verdict after all chunk items and check questions finish. Judge each item in **Assessment criteria** as yes or no:
-  - `pass`: every criterion is yes.
-  - `partial`: at least half of the criteria are yes, and at least one is no.
-  - `fail`: fewer than half of the criteria are yes, or required work is missing.
-  Give short reasons with the verdict. On `partial` or `fail`, ask the learner to fix the exact gaps and submit again.
-- **Advance:** On `pass`, confirm the **Done when** line and record progress. Then ask the learner whether to start the next `pending` chunk now or pause the session. Do not start the next chunk until the learner says yes.
-- **Progress:**
-  - When you load this plan for the first time in a chat, create a visible task list of all 22 chunks (matching their current statuses) if your platform has a task or todo list tool. Update each item when the learner starts or finishes a chunk so they can see their progress at any time.
-  - If your platform has no task list tool, show one short progress line (such as "Progress: 0 of 22 chunks done") when you start and after each finished chunk.
-  - If you can edit files, update both the **Progress Log** table and the matching YAML frontmatter `todos[].status` field so they always match. Use `completed` on `pass`, `in_progress` on `partial`, and `pending` on `fail`. Set `Completed (date)` to `YYYY-MM-DD` on `pass` (blank otherwise), set `Output` to a short label or file path (for example, `chat: 3 definitions`), and put the verdict in `Notes`. If you cannot edit files, state the chunk status and verdict in the chat so the learner can resume from chat history.
-
 ---
 
 ## 1. Core Foundations of SDD for Agentic Workflows
@@ -448,12 +421,7 @@ Score each finished spec from **1 (Weak)** to **3 (Strong)** across five areas:
 
 ## Progress Log
 
-If the assistant can edit files, it updates both this table and the matching YAML frontmatter `todos[].status` field so they stay in sync. If it cannot edit files, it states the chunk status and verdict in the chat so the learner can resume from chat history.
-
-- **Status values:** `pending` (not started or `fail`), `in_progress` (`partial`), `completed` (`pass`).
-- **Completed (date):** `YYYY-MM-DD` when `Status` is `completed`; blank otherwise.
-- **Output:** Short label or file path for the submitted work (for example, `chat: 3 definitions`); blank until work is submitted.
-- **Notes:** Verdict (`pass`, `partial`, or `fail`) and one short note if needed.
+Each row's status mirrors the frontmatter `todos[].status` value for the same chunk id.
 
 | Chunk | Status | Completed (date) | Output | Notes |
 | :--- | :--- | :--- | :--- | :--- |
