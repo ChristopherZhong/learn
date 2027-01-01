@@ -12,6 +12,7 @@ tracks progress — it never does the work for you.
 | Topic | Description | Length |
 | :--- | :--- | :--- |
 | [Spec-Driven Development](spec-driven-development/) | Learn to write, check, and update specs so AI assistants build correct software with less rework. | 22 chunks · ~9¾ hours |
+| [Verified-State Anchors for AI Agents](verified-state-anchors/) | Make agent actions checkable with structured state anchors, a deterministic checker, and a frozen replay eval. | 14 chunks · ~6 hours |
 
 ## Getting Started
 
