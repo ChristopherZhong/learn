@@ -26,41 +26,18 @@ pointing the assistant at a local clone instead:
 ```text
 Use this repository to teach me: https://github.com/ChristopherZhong/learn
 
-Read the README.md at the repository root. For each topic in its Contents
-table, check the chunk statuses in that topic's learning.plan.md. Offer me
-only the topics I have not started yet — do not list topics that are in
-progress or completed. Ask me which topic I want to learn, and wait for my
-choice. Once I pick one, load that topic's full plan and start its first
-not-done chunk, following the plan's own instructions.
+Read the README.md and AGENTS.md at the repository root, and follow the
+topic-selection rules in AGENTS.md: check the chunk statuses in each topic's
+learning.plan.md, offer me only the topics I have not started yet (not topics
+that are in progress or completed), and ask me which one I want to learn.
+Once I pick one, load that topic's full plan and start its first not-done
+chunk, following the plan's own instructions.
 ```
 
-#### Topic Selection Rules (for the Assistant)
-
-When a learner specifies this repository without naming a topic:
-
-1. Read the [Contents](#contents) table above to get the list of topics. Each
-   topic links to a folder containing its `learning.plan.md`.
-2. For each topic, fetch or open its `learning.plan.md` and inspect the
-   recorded chunk statuses (the frontmatter `todos[].status` values and the
-   Progress Log — they should match).
-3. Classify each topic:
-   - **Not started (eligible):** every chunk is `pending`.
-   - **Active (exclude):** any chunk is `in_progress`, or at least one chunk
-     is `completed` but not all of them — the learner has already begun it.
-   - **Completed (exclude):** every chunk is `completed`.
-4. Present **only the eligible topics** as numbered choices, with each topic's
-   description and length from the Contents table. Do not include active or
-   completed topics in the choices. Then ask which topic the learner wants to
-   learn, and wait for their answer — do not start teaching yet.
-5. If no topic is eligible, say so plainly instead of listing any choices: all
-   topics are either in progress or completed. An in-progress topic can still
-   be resumed with its topic-specific prompt (Option 2 below).
-6. Once the learner picks a topic, load its complete `learning.plan.md` and
-   follow its Assistant Instructions exactly, starting at the first chunk that
-   is not done. Do not start any other topic.
-
-To resume a topic you have already started, use Option 2 instead — the
-repository-level prompt above deliberately does not offer in-progress topics.
+> **Assistants:** the classification and selection rules are in
+> [`AGENTS.md`](AGENTS.md). In brief: a topic is offered only if every chunk
+> is `pending`; topics in progress or completed are not listed. To resume a
+> topic you have already started, use Option 2 instead.
 
 ### Option 2: Specify a Topic Directly
 
@@ -122,6 +99,7 @@ It is built around one loop:
 ```text
 learn/
 ├── README.md                      # This file
+├── AGENTS.md                      # Agent instructions: topic selection rules
 ├── LICENSE                        # Apache License 2.0
 └── spec-driven-development/
     ├── README.md                  # Starter prompt for the SDD course
@@ -139,7 +117,9 @@ learn/
    to the topic folder. The repository-level starter prompt (Option 1) finds
    plans this way — `<topic-folder>/learning.plan.md` — and uses the plan's
    chunk statuses to decide whether the topic is offered as a choice, so keep
-   those statuses current as learners progress.
+   those statuses current as learners progress. The selection rules themselves
+   live in [`AGENTS.md`](AGENTS.md) and apply to every topic automatically;
+   only topic-specific teaching instructions belong in the plan.
 
 ## License
 
